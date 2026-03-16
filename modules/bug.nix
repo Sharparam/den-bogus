@@ -11,14 +11,23 @@
         ...
       }:
       {
-        # replace <system> if you are reporting a bug in MacOS
+        den.schema.user.classes = [ "homeManager" ];
+
         den.hosts.x86_64-linux.igloo.users.tux = { };
 
-        # do something for testing
-        den.aspects.tux.user.description = "The Penguin";
+        den.aspects.igloo.includes = [ den.aspects.bash ];
+        den.aspects.tux.includes = [ den.aspects.bash ];
 
-        expr = igloo.users.users.tux.description;
-        expected = "The Penguin";
+        den.aspects.bash = {
+          homeManager = {
+            programs.bash = {
+              historyIgnore = [ "foo" ];
+            };
+          };
+        };
+
+        expr = tuxHm.programs.bash.historyIgnore;
+        expected = [ "foo" ];
       }
     );
 

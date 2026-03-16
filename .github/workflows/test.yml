@@ -10,9 +10,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        # add more releases or commits to test
-        # rev: [ "main", "v0.8.0", "caa328d" ]
-        rev: ["main"]
+        rev:
+          - "main"
+          - "latest"
+          - "v0.12.0"
+          - "2f1eace1707ca5e624ff3bc3db2d7f6dd1226bed"
+          - "9130efc534c47a0b1f2feaa3c2feade5f860ed8e"
     name: Den (rev ${{matrix.rev}})
     runs-on: ${{matrix.os}}
     steps:
